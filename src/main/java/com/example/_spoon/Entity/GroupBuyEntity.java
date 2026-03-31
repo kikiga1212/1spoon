@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 /** ====== 소분모임 ========== */
 @Entity
 @Getter
@@ -26,13 +28,19 @@ public class GroupBuyEntity {
     private Integer maxMembers;         // 최대 참여 인원
     private Integer currentMembers;     // 현재 참여 인원
 
+    private LocalDateTime createdAt;
+    private LocalDateTime closedAt;
+
+    @Version
+    private Long version;
+
     @Enumerated(EnumType.STRING)
     private Status status;
 
     private Long hostId; // 연관관계 대신 ID만 사용 , 모임장
 
     public enum Status {
-        RECRUITING, CLOSED              // RECRUITING / CLOSED
+        RECRUITING, CLOSED
     }
 
     public void increaseMember() {

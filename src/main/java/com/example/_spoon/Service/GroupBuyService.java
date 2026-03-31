@@ -2,11 +2,14 @@ package com.example._spoon.Service;
 
 import com.example._spoon.DTO.GroupBuyCreateRequest;
 import com.example._spoon.DTO.GroupBuyResponse;
+import com.example._spoon.DTO.ParticipationRequest;
 import com.example._spoon.Entity.GroupBuyEntity;
+import com.example._spoon.Entity.ParticipationEntity;
 import com.example._spoon.Repository.GroupBuyRepository;
 import com.example._spoon.Repository.ParticipationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -16,6 +19,37 @@ public class GroupBuyService {
 
     private final GroupBuyRepository groupBuyRepository;
     private final ParticipationRepository participationRepository;
+
+    @Transactional
+    public void join(Long groupBuyId, ParticipationRequest request){
+
+        GroupBuyEntity groupBuy = groupBuyRepository.findById(groupBuyId)
+                .orElseThrow();
+        if(groupBuy.getStatus() == GroupBuyEntity.Status.CLOSED){
+            throw  new IllegalStateException("모집 마감");
+        }
+
+        if(participationRepository.existsByGroupBuyIdAndUserId(groupBuyId, request.getUserId())) {
+            throw new IllegalStateException("이미 참여함");
+        }
+
+        int totalAmount = groupBuy.getUnitPrice() * request.getQuantity();
+
+        ParticipationEntity participation = ParticipationEntity.builder()
+                .groupBuyId(groupBuyId)
+                .userId(request.getUserId())
+                .quantity(request.getQuantity())
+                .totalAmount(totalAmount)
+                .build();
+
+        participationRepository.save(participation);
+
+        groupBuy.increaseMember();
+
+
+    }
+
+
 
 
     public GroupBuyResponse create(GroupBuyCreateRequest request) {

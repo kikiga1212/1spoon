@@ -2,6 +2,7 @@ package com.example._spoon.Controller;
 
 import com.example._spoon.DTO.GroupBuyCreateRequest;
 import com.example._spoon.DTO.GroupBuyResponse;
+import com.example._spoon.DTO.ParticipationRequest;
 import com.example._spoon.Service.GroupBuyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +27,8 @@ public class GroupBuyController {
     }
 
     @PostMapping("/{id}/join")
-    public void join(@PathVariable Long id) {
-        groupBuyService.join(id);
+    public void join(@PathVariable Long id,
+                     @RequestBody ParticipationRequest request) {
+        groupBuyService.join(id, request);
     }
 }

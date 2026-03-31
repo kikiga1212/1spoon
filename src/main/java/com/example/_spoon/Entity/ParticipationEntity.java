@@ -1,9 +1,7 @@
 package com.example._spoon.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.transaction.Status;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -26,4 +24,13 @@ public class ParticipationEntity {
 
     private Integer quantity;   // 신청수량
     private Integer totalAmount;// 낼 금액
+
+    @Enumerated(EnumType.STRING)
+    private Status status; // REQUESTED, CONFIRMED, CANCELED
+
+    public enum Status {
+        REQUESTED,
+        CONFIRMED,
+        CANCELED
+    }
 }
